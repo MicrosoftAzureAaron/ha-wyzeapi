@@ -110,8 +110,27 @@ also passed the fork's existing workflows:
   passed.
 
 The fork has no release-packaging workflow; as with beta.1, the prerelease uses
-GitHub's source archive, which HACS can install. No upstream release or production
-deployment is performed.
+GitHub's source archive, which HACS can install. Automated validation did not
+perform a deployment or upstream release.
+
+## Initial operator deployment record
+
+- Installed `v0.1.45-beta.2` / `0.1.45b2` through supported Marketplace
+  prerelease selection. Runtime dependency remains `wyzeapy 0.9.3`.
+- HA 2026.12.3 restarted at **2026-12-23 23:08:39 UTC**.
+- Conservative observation start: **2026-12-23 23:09:32 UTC**, after all
+  beta entries were verified loaded.
+- Existing config-entry/entity/device identities, user settings and stored
+  options matched the private pre-beta snapshot; no integration was re-added.
+- Enabled dashboard camera streams connected and decoded video after restart.
+  This does not exercise authentication transport failures or missing-accessory
+  setup errors. No deliberate outages or light-control commands were introduced.
+- Passive Logbook/recorder observations were confirmed. Startup unavailable
+  counts settled back to the pre-restart Wyze baseline.
+- Earliest possible full 168-hour endpoint: **2026-12-30 23:09:32 UTC**,
+  provided the same runtime build is observed without interruption.
+- Actual end, elapsed reliability result and human review remain **PENDING**.
+  No upstream PR has been submitted.
 
 ## Seven-day real-world test — pending
 
