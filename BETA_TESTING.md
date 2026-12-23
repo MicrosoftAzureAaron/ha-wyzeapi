@@ -96,6 +96,23 @@ Results:
   a process-local `PYTHONPATH`. The configured package mirror did not offer
   0.10.0; installed beta dependencies were not upgraded.
 
+## Fork-only Linux CI validation
+
+The code/release-metadata snapshot `03d2480cfa77c36cf3624ac82fbbdd22c1c2d11b`
+also passed the fork's existing workflows:
+
+- [Pytest, run 51455012927](https://github.com/MicrosoftAzureAaron/ha-wyzeapi/actions/runs/51455012927):
+  locked `uv sync --locked`, Python 3.14.11, **131 passed**.
+- [Compatibility, run 51455012735](https://github.com/MicrosoftAzureAaron/ha-wyzeapi/actions/runs/51455012735):
+  isolated minimum Home Assistant 2026.11.0 / Python 3.14.2,
+  **131 passed**, dependency check passed and **13 platform smoke paths passed**.
+- [Ruff Format, run 51455012863](https://github.com/MicrosoftAzureAaron/ha-wyzeapi/actions/runs/51455012863):
+  passed.
+
+The fork has no release-packaging workflow; as with beta.1, the prerelease uses
+GitHub's source archive, which HACS can install. No upstream release or production
+deployment is performed.
+
 ## Seven-day real-world test — pending
 
 1. Back up HA and the current component. In HACS select this personal repository,
