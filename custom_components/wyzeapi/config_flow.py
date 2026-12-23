@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+from aiohttp import ClientConnectionError
 import probatio
 from homeassistant import config_entries
 from homeassistant.config_entries import ConfigEntry, ConfigFlowResult
@@ -96,7 +97,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 user_input[API_KEY],
                 user_input[CONF_PASSWORD],
             )
-        except CannotConnect:
+        except (ClientConnectionError, TimeoutError):
             errors["base"] = "cannot_connect"
         except exceptions.AccessTokenError:
             errors["base"] = "invalid_auth"
@@ -128,6 +129,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             token = await self.client.login_with_2fa(
                 user_input[CONF_ACCESS_TOKEN],
             )
+        except (ClientConnectionError, TimeoutError):
+            errors["base"] = "cannot_connect"
         except exceptions.LoginError:
             errors["base"] = "invalid_auth"
         except exceptions.RateLimitError:
@@ -181,10 +184,6 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             }
         )
         return self.async_show_form(step_id="init", data_schema=data_schema)
-
-
-class CannotConnect(HomeAssistantError):
-    """Error to indicate we cannot connect."""
 
 
 class InvalidAuth(HomeAssistantError):

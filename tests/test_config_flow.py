@@ -12,6 +12,7 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 import pytest_asyncio
+from aiohttp import ClientConnectionError
 from homeassistant import config_entries, loader
 from homeassistant.const import CONF_ACCESS_TOKEN, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
@@ -69,7 +70,7 @@ class FakeWyzeAuth:
         if password == "invalid":
             raise exceptions.AccessTokenError
         if password == "offline":
-            raise config_flow.CannotConnect
+            raise ClientConnectionError
         if password == "rate_limited":
             raise exceptions.RateLimitError
         if password == "mfa":
@@ -441,6 +442,67 @@ async def test_injected_password_errors_allow_retry(env, password, error) -> Non
     assert result["type"] is FlowResultType.CREATE_ENTRY
     stored_data = {**stored_credentials("retry@example.com")}
     assert result["result"].data == stored_data
+    assert len(env.clients) == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("source", ["user", "import", "reauth"])
+@pytest.mark.parametrize("mfa", [False, True])
+@pytest.mark.parametrize("error", [ClientConnectionError, TimeoutError])
+async def test_connection_errors_preserve_flow_and_allow_retry(
+    env, monkeypatch, source, mfa, error
+):
+    """Transport failures neither write credentials nor discard the MFA challenge."""
+    data = credentials(password="mfa" if mfa else "password")
+    entry = add_entry(env, data[CONF_USERNAME]) if source == "reauth" else None
+    before = dict(entry.data) if entry else None
+    context = {"entry_id": entry.entry_id} if entry else {}
+    result = await start(env, source, **context)
+    if mfa:
+        result = await authenticate(env, result, data)
+        client = env.clients[0]
+        method = "login_with_2fa"
+        submission = {CONF_ACCESS_TOKEN: f"valid:{data[CONF_USERNAME]}"}
+    else:
+        flow = env.hass.config_entries.flow._progress[result["flow_id"]]
+        client = FakeWyzeAuth()
+        env.clients.append(client)
+        flow.client = client
+        method = "login"
+        submission = data
+    challenge = client.challenge
+    original = getattr(client, method)
+    failing = AsyncMock(side_effect=error("offline"))
+    monkeypatch.setattr(client, method, failing)
+
+    failed = await env.hass.config_entries.flow.async_configure(
+        result["flow_id"], submission
+    )
+
+    assert failed["type"] is FlowResultType.FORM
+    assert failed["step_id"] == ("2fa" if mfa else "user")
+    assert failed["errors"] == {"base": "cannot_connect"}
+    assert failed["flow_id"] == result["flow_id"]
+    assert client.challenge is challenge
+    failing.assert_awaited_once()
+    if entry:
+        assert dict(entry.data) == before
+    else:
+        assert env.hass.config_entries.async_entries(DOMAIN) == []
+    env.setup.assert_not_called()
+    env.reload.assert_not_called()
+
+    monkeypatch.setattr(client, method, original)
+    retried = await env.hass.config_entries.flow.async_configure(
+        failed["flow_id"], submission
+    )
+    await env.hass.async_block_till_done()
+    if entry:
+        assert retried["reason"] == "reauth_successful"
+        env.reload.assert_awaited_once_with(entry.entry_id)
+    else:
+        assert retried["type"] is FlowResultType.CREATE_ENTRY
+        env.setup.assert_awaited_once_with(retried["result"].entry_id)
     assert len(env.clients) == 1
 
 
