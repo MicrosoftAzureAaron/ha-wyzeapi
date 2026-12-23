@@ -880,7 +880,7 @@ wheels = [
 
 [[package]]
 name = "ha-wyzeapi"
-version = "0.1.44"
+version = "0.1.45b1"
 source = { editable = "." }
 dependencies = [
     { name = "homeassistant" },

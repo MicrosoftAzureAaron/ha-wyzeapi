@@ -2,17 +2,17 @@
   "domain": "wyzeapi",
   "name": "Wyze",
   "codeowners": [
-    "@SecKatie"
+    "@MicrosoftAzureAaron"
   ],
   "config_flow": true,
   "dependencies": ["bluetooth_adapters"],
-  "documentation": "https://github.com/SecKatie/ha-wyzeapi#readme",
+  "documentation": "https://github.com/MicrosoftAzureAaron/ha-wyzeapi#readme",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/SecKatie/ha-wyzeapi/issues",
+  "issue_tracker": "https://github.com/MicrosoftAzureAaron/ha-wyzeapi/issues",
   "loggers": ["custom_components.wyzeapi"],
   "requirements": [
     "wyzeapy>=0.9.3,<0.10.0",
     "websockets"
   ],
-  "version": "0.1.44"
+  "version": "0.1.45b1"
 }

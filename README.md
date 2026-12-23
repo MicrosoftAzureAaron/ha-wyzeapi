@@ -9,6 +9,19 @@ SPDX-License-Identifier: Apache-2.0
 
 # Home Assistant - Wyze Integration
 
+> [!WARNING]
+> This is a personal beta fork of [SecKatie/ha-wyzeapi](https://github.com/SecKatie/ha-wyzeapi),
+> provided for testing without a promise of ongoing maintenance or support.
+> The beta is based on upstream v0.1.44 and includes the upstream fix for the
+> first camera view after streaming credentials expire. It does not claim to
+> fix light-strip local-network connectivity.
+>
+> When switching an existing installation, back up Home Assistant and the
+> installed component first. Preserve the existing Wyze integration entry;
+> do not delete it or set up a second account. If Marketplace reports an
+> ownership conflict, do not select **Delete and uninstall**. Test the beta
+> and retain your backup so you can restore the original version.
+
 This is a custom component to allow control of various Wyze devices in Home Assistant using the unofficial API. Please
 note this mimics the Wyze app and therefore access may be cut off at anytime.
 
@@ -44,11 +57,12 @@ See [what changed in 0.1.44](RELEASE_NOTES.md) before updating.
 ## Installation (HACS) - Highly Recommended
 
 1. Have HACS installed, this will allow you to easily update
-2. Add [https://github.com/SecKatie/ha-wyzeapi](https://github.com/SecKatie/ha-wyzeapi) as a custom
+2. Add [https://github.com/MicrosoftAzureAaron/ha-wyzeapi](https://github.com/MicrosoftAzureAaron/ha-wyzeapi) as a custom
    repository as Type: Integration
-3. Click install under "Wyze Bulb and Switch Api Integration" in the Integration tab
+3. Install "Wyze - Personal Beta", enabling beta versions if needed
 4. Restart HA
-5. Navigate to _Integrations_ in the config interface.
+5. For a new installation, navigate to _Integrations_ in the config interface.
+   If replacing an existing installation, keep the existing entry instead.
 6. Click _ADD INTEGRATION_
 7. Search for _Wyze Home Assistant Integration_
    **NOTE:** If _Wyze Home Assistant Integration_ does not appear, hard refresh the browser (ctrl+F5) and search again

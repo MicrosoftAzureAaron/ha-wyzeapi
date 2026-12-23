@@ -4,7 +4,12 @@ SPDX-FileCopyrightText: 2021 Katie Mulliken <katie@mulliken.net>
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# [Wyze Integration for Home Assistant](https://github.com/JoshuaMulliken/ha-wyzeapi)
+# [Wyze Integration for Home Assistant - Personal Beta](https://github.com/MicrosoftAzureAaron/ha-wyzeapi)
+
+This personal beta is based on upstream v0.1.44 and includes the upstream
+first-camera-view fix. Further maintenance and support are not promised.
+Back up Home Assistant before switching and preserve the existing Wyze
+integration entry. Do not select **Delete and uninstall** in Marketplace.
 
 This is a custom component to allow control of various Wyze devices in Home Assistant using the unofficial API. Please
 note this mimics the Wyze app and therefore access may be cut off at anytime.
@@ -25,5 +30,6 @@ If you feel like my work has been valuable to you I welcome your support through
 
 ## Useful Links
 
-* [README](https://github.com/JoshuaMulliken/ha-wyzeapi/blob/main/README.md)
-* [Repository](https://github.com/JoshuaMulliken/ha-wyzeapi)
+* [README](https://github.com/MicrosoftAzureAaron/ha-wyzeapi/blob/beta/README.md)
+* [Repository](https://github.com/MicrosoftAzureAaron/ha-wyzeapi)
+* [Upstream](https://github.com/SecKatie/ha-wyzeapi)
