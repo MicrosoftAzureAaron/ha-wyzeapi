@@ -15,6 +15,11 @@ SPDX-License-Identifier: Apache-2.0
 > The beta is based on upstream v0.1.44 and includes the upstream fix for the
 > first camera view after streaming credentials expire. It does not claim to
 > fix light-strip local-network connectivity.
+> Beta **0.1.45-beta.2** also handles login/2FA connection failures as retryable
+> form errors and tolerates cameras without optional accessory-model metadata.
+> It retains `wyzeapy>=0.9.3,<0.10.0`; upstream's newer authentication migration
+> is deliberately not included. See [beta validation and test plan](BETA_TESTING.md).
+> Automated tests are not a completed seven-day real-world test.
 >
 > When switching an existing installation, back up Home Assistant and the
 > installed component first. Preserve the existing Wyze integration entry;
