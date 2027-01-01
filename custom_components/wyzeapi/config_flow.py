@@ -97,6 +97,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 user_input[API_KEY],
                 user_input[CONF_PASSWORD],
             )
+        # wyzeapy lets aiohttp connection errors and timeouts propagate unchanged.
         except (ClientConnectionError, TimeoutError):
             errors["base"] = "cannot_connect"
         except exceptions.AccessTokenError:
